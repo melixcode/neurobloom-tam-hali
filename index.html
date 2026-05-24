@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeuroBloom — Speech Therapy for Kids</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ===================== ONBOARDING ===================== -->
+<div id="screen-onboarding" class="screen active">
+  <div class="onboarding-bg">
+    <div class="bubble b1"></div><div class="bubble b2"></div>
+    <div class="bubble b3"></div><div class="bubble b4"></div>
+    <div class="bubble b5"></div>
+  </div>
+  <div class="onboarding-content">
+    <div class="neurobot-mascot" id="ob-bot">
+      <div class="bot-body">
+        <div class="bot-face">
+          <div class="bot-eyes">
+            <div class="bot-eye left"><div class="pupil"></div></div>
+            <div class="bot-eye right"><div class="pupil"></div></div>
+          </div>
+          <div class="bot-mouth smile"></div>
+        </div>
+        <div class="bot-antenna"><div class="antenna-tip"></div></div>
+        <div class="bot-ears">
+          <div class="bot-ear left"></div>
+          <div class="bot-ear right"></div>
+        </div>
+        <div class="bot-belly">
+          <div class="belly-light l1"></div>
+          <div class="belly-light l2"></div>
+          <div class="belly-light l3"></div>
+        </div>
+      </div>
+    </div>
+    <div class="speech-bubble" id="ob-bubble">
+      <span id="ob-text">Hi there! I'm <strong>NeuroBot</strong> 🌸 Your friendly speech buddy!</span>
+    </div>
+    <div class="onboarding-dots" id="ob-dots">
+      <span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    </div>
+    <button class="btn-primary big" id="ob-next">Let's Go! →</button>
+  </div>
+</div>
+
+<!-- ===================== LOGIN ===================== -->
+<div id="screen-login" class="screen">
+  <div class="login-bg">
+    <div class="bubble b1"></div><div class="bubble b2"></div><div class="bubble b3"></div>
+  </div>
+  <div class="login-card glass">
+    <div class="login-logo">
+      <div class="logo-icon">🌸</div>
+      <h1>NeuroBloom</h1>
+      <p>Speech Therapy · Reimagined</p>
+    </div>
+    <div class="login-modes">
+      <button class="mode-btn active" data-mode="child" onclick="selectMode('child')">
+        <span class="mode-icon">🧒</span>
+        <span>I'm a Kid</span>
+      </button>
+      <button class="mode-btn" data-mode="parent" onclick="selectMode('parent')">
+        <span class="mode-icon">👩‍👧</span>
+        <span>I'm a Parent</span>
+      </button>
+    </div>
+    <div id="child-login" class="login-form">
+      <div class="avatar-picker">
+        <p>Pick your avatar:</p>
+        <div class="avatar-row">
+          <div class="av-opt selected" data-av="🦊" onclick="pickAvatar(this)">🦊</div>
+          <div class="av-opt" data-av="🐼" onclick="pickAvatar(this)">🐼</div>
+          <div class="av-opt" data-av="🦋" onclick="pickAvatar(this)">🦋</div>
+          <div class="av-opt" data-av="🌈" onclick="pickAvatar(this)">🌈</div>
+          <div class="av-opt" data-av="⭐" onclick="pickAvatar(this)">⭐</div>
+          <div class="av-opt" data-av="🐸" onclick="pickAvatar(this)">🐸</div>
+        </div>
+      </div>
+      <input type="text" id="child-name" class="input-field" placeholder="What's your name?" maxlength="20">
+      <button class="btn-primary" onclick="loginChild()">Start My Journey! 🚀</button>
+    </div>
+    <div id="parent-login" class="login-form hidden">
+      <input type="text" id="parent-username" class="input-field" placeholder="Username" value="parent">
+      <input type="password" id="parent-password" class="input-field" placeholder="Password" value="1234">
+      <p class="hint-text">Demo: username <strong>parent</strong> / password <strong>1234</strong></p>
+      <button class="btn-primary" onclick="loginParent()">Enter Parent Panel 👨‍👩‍👧</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MAIN DASHBOARD ===================== -->
+<div id="screen-dashboard" class="screen">
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="showTab('tab-home')" data-tab="tab-home">
+      <span class="nav-icon">🏠</span><span>Home</span>
+    </button>
+    <button class="nav-btn" onclick="showTab('tab-exercises')" data-tab="tab-exercises">
+      <span class="nav-icon">🎤</span><span>Practice</span>
+    </button>
+    <button class="nav-btn" onclick="showTab('tab-games')" data-tab="tab-games">
+      <span class="nav-icon">🎮</span><span>Games</span>
+    </button>
+    <button class="nav-btn" onclick="showTab('tab-neurobot')" data-tab="tab-neurobot">
+      <span class="nav-icon">🤖</span><span>NeuroBot</span>
+    </button>
+    <button class="nav-btn" onclick="showTab('tab-progress')" data-tab="tab-progress">
+      <span class="nav-icon">🏆</span><span>Progress</span>
+    </button>
+  </nav>
+
+  <!-- HOME TAB -->
+  <div id="tab-home" class="tab-content active">
+    <div class="dash-header">
+      <div class="dash-greeting">
+        <div class="greeting-avatar" id="dash-avatar">🦊</div>
+        <div>
+          <h2 id="dash-name">Hello, Explorer!</h2>
+          <p id="dash-date"></p>
+        </div>
+      </div>
+      <button class="logout-btn" onclick="logout()">⬅ Exit</button>
+    </div>
+    <div class="xp-bar-container">
+      <div class="xp-info">
+        <span id="dash-level-badge" class="level-badge">⭐ Lvl 1</span>
+        <span id="dash-xp-text">0 / 100 XP</span>
+      </div>
+      <div class="xp-bar"><div class="xp-fill" id="dash-xp-fill"></div></div>
+    </div>
+    <div class="streak-banner" id="streak-banner">
+      <span class="streak-fire">🔥</span>
+      <span id="streak-text">3 Day Streak!</span>
+      <span class="streak-stars">⭐⭐⭐</span>
+    </div>
+    <div class="mood-check" id="mood-check">
+      <h3>How are you feeling today? 💭</h3>
+      <div class="mood-row">
+        <button class="mood-btn" data-mood="great" onclick="setMood('great')">😄 Great!</button>
+        <button class="mood-btn" data-mood="good" onclick="setMood('good')">🙂 Good</button>
+        <button class="mood-btn" data-mood="okay" onclick="setMood('okay')">😐 Okay</button>
+        <button class="mood-btn" data-mood="sad" onclick="setMood('sad')">😔 Sad</button>
+      </div>
+    </div>
+    <div class="section-title">Today's Activities</div>
+    <div class="activity-cards">
+      <div class="activity-card" onclick="showTab('tab-exercises')">
+        <div class="ac-icon">🎤</div>
+        <div class="ac-info">
+          <h4>Speech Practice</h4>
+          <p id="ex-progress-text">0/5 done today</p>
+          <div class="mini-bar"><div class="mini-fill" id="ex-mini-fill" style="width:0%"></div></div>
+        </div>
+        <div class="ac-xp">+20 XP</div>
+      </div>
+      <div class="activity-card" onclick="showTab('tab-games')">
+        <div class="ac-icon">🎮</div>
+        <div class="ac-info">
+          <h4>Fun Games</h4>
+          <p>3 games waiting</p>
+          <div class="mini-bar"><div class="mini-fill" style="width:20%"></div></div>
+        </div>
+        <div class="ac-xp">+15 XP</div>
+      </div>
+      <div class="activity-card" onclick="showTab('tab-neurobot')">
+        <div class="ac-icon">🤖</div>
+        <div class="ac-info">
+          <h4>Talk to NeuroBot</h4>
+          <p>New tips waiting!</p>
+          <div class="mini-bar"><div class="mini-fill" style="width:10%"></div></div>
+        </div>
+        <div class="ac-xp">+5 XP</div>
+      </div>
+    </div>
+    <div class="section-title">Quick Stats</div>
+    <div class="quick-stats">
+      <div class="stat-chip">
+        <div class="stat-val" id="qs-sessions">12</div>
+        <div class="stat-lbl">Sessions</div>
+      </div>
+      <div class="stat-chip">
+        <div class="stat-val" id="qs-words">89</div>
+        <div class="stat-lbl">Words</div>
+      </div>
+      <div class="stat-chip">
+        <div class="stat-val" id="qs-streak">3</div>
+        <div class="stat-lbl">Streak</div>
+      </div>
+      <div class="stat-chip">
+        <div class="stat-val" id="qs-badges">5</div>
+        <div class="stat-lbl">Badges</div>
+      </div>
+    </div>
+    <div class="section-title">Weekly Chart</div>
+    <div class="mini-chart-container glass">
+      <canvas id="mini-chart" width="340" height="120"></canvas>
+    </div>
+  </div>
+
+  <!-- EXERCISES TAB -->
+  <div id="tab-exercises" class="tab-content">
+    <div class="tab-header">
+      <h2>🎤 Speech Practice</h2>
+      <span class="tab-sub">Build your voice, one word at a time</span>
+    </div>
+    <div class="difficulty-tabs">
+      <button class="diff-btn active" onclick="filterDiff('all',this)">All</button>
+      <button class="diff-btn" onclick="filterDiff('easy',this)">🌱 Easy</button>
+      <button class="diff-btn" onclick="filterDiff('medium',this)">🌿 Medium</button>
+      <button class="diff-btn" onclick="filterDiff('hard',this)">🌳 Hard</button>
+    </div>
+    <div class="exercise-grid" id="exercise-grid"></div>
+  </div>
+
+  <!-- GAMES TAB -->
+  <div id="tab-games" class="tab-content">
+    <div class="tab-header">
+      <h2>🎮 Game Hub</h2>
+      <span class="tab-sub">Learn while you play!</span>
+    </div>
+    <div class="games-grid" id="games-grid"></div>
+  </div>
+
+  <!-- NEUROBOT TAB -->
+  <div id="tab-neurobot" class="tab-content">
+    <div class="neurobot-room">
+      <div class="room-bg">
+        <div class="room-wall"></div>
+        <div class="room-floor"></div>
+        <div class="room-items">
+          <div class="room-item bookshelf" id="item-bookshelf">📚</div>
+          <div class="room-item plant" id="item-plant">🌱</div>
+          <div class="room-item star-poster" id="item-star">⭐</div>
+          <div class="room-item trophy" id="item-trophy">🏆</div>
+          <div class="room-item locked" id="item-rainbow" onclick="tryUnlock('rainbow')">🔒</div>
+          <div class="room-item locked" id="item-rocket" onclick="tryUnlock('rocket')">🔒</div>
+        </div>
+        <div class="neurobot-room-character" id="room-bot">
+          <div class="bot-body large">
+            <div class="bot-face">
+              <div class="bot-eyes">
+                <div class="bot-eye left"><div class="pupil"></div></div>
+                <div class="bot-eye right"><div class="pupil"></div></div>
+              </div>
+              <div class="bot-mouth" id="room-bot-mouth">smile</div>
+            </div>
+            <div class="bot-antenna"><div class="antenna-tip"></div></div>
+            <div class="bot-ears">
+              <div class="bot-ear left"></div>
+              <div class="bot-ear right"></div>
+            </div>
+            <div class="bot-belly">
+              <div class="belly-light l1"></div>
+              <div class="belly-light l2"></div>
+              <div class="belly-light l3"></div>
+            </div>
+            <div class="bot-hat hidden" id="bot-hat">🎩</div>
+          </div>
+        </div>
+      </div>
+      <div class="room-level-bar glass">
+        <span>NeuroBot Lvl <span id="nb-level">1</span></span>
+        <div class="xp-bar"><div class="xp-fill" id="nb-xp-fill" style="width:30%"></div></div>
+        <span id="nb-xp-text">30/100 pts</span>
+      </div>
+    </div>
+    <div class="chat-section glass">
+      <div class="chat-mode-toggle">
+        <button class="chat-mode active" onclick="setChatMode('child',this)">🧒 Kid Mode</button>
+        <button class="chat-mode" onclick="setChatMode('parent',this)">👩‍👧 Parent Mode</button>
+      </div>
+      <div class="chat-messages" id="chat-messages">
+        <div class="chat-msg bot">
+          <div class="bot-avatar-sm">🤖</div>
+          <div class="chat-bubble">Hey! I'm NeuroBot! Ask me anything or let's practice together! 🌸</div>
+        </div>
+      </div>
+      <div class="chat-suggestions" id="chat-suggestions">
+        <button class="sugg-btn" onclick="sendSugg(this)">Let's practice sounds!</button>
+        <button class="sugg-btn" onclick="sendSugg(this)">How am I doing?</button>
+        <button class="sugg-btn" onclick="sendSugg(this)">Tell me a fun fact!</button>
+        <button class="sugg-btn" onclick="sendSugg(this)">What should I work on?</button>
+      </div>
+      <div class="chat-input-row">
+        <input type="text" id="chat-input" class="chat-input" placeholder="Type something..." onkeydown="if(event.key==='Enter')sendChat()">
+        <button class="send-btn" onclick="sendChat()">➤</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROGRESS TAB -->
+  <div id="tab-progress" class="tab-content">
+    <div class="tab-header">
+      <h2>🏆 My Progress</h2>
+      <span class="tab-sub">Look how far you've come!</span>
+    </div>
+    <div class="level-showcase glass">
+      <div class="showcase-avatar" id="prog-avatar">🦊</div>
+      <div class="showcase-info">
+        <h3 id="prog-name">Explorer</h3>
+        <div class="rank-badge" id="prog-rank">🌱 Seedling</div>
+        <div class="xp-bar wide"><div class="xp-fill" id="prog-xp-fill"></div></div>
+        <span id="prog-xp-text">0 / 100 XP to next level</span>
+      </div>
+    </div>
+    <div class="section-title">Achievements 🏅</div>
+    <div class="badges-grid" id="badges-grid"></div>
+    <div class="section-title">Weekly Report 📊</div>
+    <div class="weekly-report glass" id="weekly-report"></div>
+    <div class="section-title">Mood History 💭</div>
+    <div class="mood-history" id="mood-history"></div>
+  </div>
+</div>
+
+<!-- ===================== PARENT PANEL ===================== -->
+<div id="screen-parent" class="screen">
+  <div class="parent-header">
+    <div class="parent-logo">🌸 NeuroBloom <span class="parent-tag">Parent Dashboard</span></div>
+    <button class="btn-outline" onclick="logout()">Sign Out</button>
+  </div>
+  <div class="parent-nav">
+    <button class="p-nav active" onclick="showParentTab('p-overview')" data-ptab="p-overview">Overview</button>
+    <button class="p-nav" onclick="showParentTab('p-progress')" data-ptab="p-progress">Progress</button>
+    <button class="p-nav" onclick="showParentTab('p-analytics')" data-ptab="p-analytics">Analytics</button>
+    <button class="p-nav" onclick="showParentTab('p-mood')" data-ptab="p-mood">Mood</button>
+  </div>
+
+  <!-- OVERVIEW -->
+  <div id="p-overview" class="p-tab active">
+    <div class="p-child-card glass">
+      <div class="p-child-avatar" id="p-avatar">🦊</div>
+      <div class="p-child-info">
+        <h3 id="p-child-name">Your Child</h3>
+        <div class="p-tags">
+          <span class="p-tag" id="p-level-tag">Level 1</span>
+          <span class="p-tag streak" id="p-streak-tag">🔥 3 Day Streak</span>
+        </div>
+      </div>
+    </div>
+    <div class="p-kpi-grid">
+      <div class="p-kpi glass">
+        <div class="p-kpi-val" id="p-sessions">12</div>
+        <div class="p-kpi-lbl">Total Sessions</div>
+        <div class="p-kpi-trend">↑ 25%</div>
+      </div>
+      <div class="p-kpi glass">
+        <div class="p-kpi-val" id="p-words">89</div>
+        <div class="p-kpi-lbl">Words Practiced</div>
+        <div class="p-kpi-trend">↑ 18%</div>
+      </div>
+      <div class="p-kpi glass">
+        <div class="p-kpi-val" id="p-success">78%</div>
+        <div class="p-kpi-lbl">Success Rate</div>
+        <div class="p-kpi-trend">↑ 12%</div>
+      </div>
+      <div class="p-kpi glass">
+        <div class="p-kpi-val" id="p-xp">0</div>
+        <div class="p-kpi-lbl">Total XP</div>
+        <div class="p-kpi-trend">↑ 40%</div>
+      </div>
+    </div>
+    <div class="section-title">Recent Activity</div>
+    <div class="p-activity-list" id="p-activity-list"></div>
+  </div>
+
+  <!-- PROGRESS TAB -->
+  <div id="p-progress" class="p-tab">
+    <div class="section-title">Exercise Completion</div>
+    <div class="p-exercise-list" id="p-exercise-list"></div>
+    <div class="section-title">Skill Breakdown</div>
+    <div class="skill-bars glass" id="skill-bars"></div>
+  </div>
+
+  <!-- ANALYTICS TAB -->
+  <div id="p-analytics" class="p-tab">
+    <div class="section-title">Weekly Performance</div>
+    <div class="chart-container glass">
+      <canvas id="parent-chart" width="340" height="200"></canvas>
+    </div>
+    <div class="section-title">Time Spent (mins/day)</div>
+    <div class="chart-container glass">
+      <canvas id="time-chart" width="340" height="160"></canvas>
+    </div>
+    <div class="section-title">Therapist Notes</div>
+    <div class="therapist-notes glass">
+      <div class="note-header">🩺 Clinical Insights — NeuroBloom AI</div>
+      <p id="therapist-note">Great progress this week! Consistent practice with bilabial sounds (P, B, M) shows improvement. Consider increasing session frequency for optimal results. Word accuracy up 12% from baseline.</p>
+      <div class="note-actions">
+        <button class="btn-outline small" onclick="generateNote()">Generate Report</button>
+        <button class="btn-primary small" onclick="alert('📧 Report sent to therapist!')">Send to Therapist</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOOD TAB -->
+  <div id="p-mood" class="p-tab">
+    <div class="section-title">Emotional Trends (7 Days)</div>
+    <div class="mood-trend-list glass" id="mood-trend-list"></div>
+    <div class="section-title">Mood Pattern</div>
+    <div class="chart-container glass">
+      <canvas id="mood-chart" width="340" height="160"></canvas>
+    </div>
+    <div class="mood-insights glass">
+      <h4>💡 Insights</h4>
+      <p id="mood-insight-text">Your child has been mostly happy this week! Best practice sessions happen on Tuesday and Thursday mornings. Consider scheduling sessions earlier in the day.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== EXERCISE MODAL ===================== -->
+<div id="exercise-modal" class="modal hidden">
+  <div class="modal-backdrop" onclick="closeExercise()"></div>
+  <div class="modal-card glass">
+    <button class="modal-close" onclick="closeExercise()">✕</button>
+    <div class="ex-modal-header">
+      <div class="ex-modal-icon" id="ex-modal-icon">🎤</div>
+      <div>
+        <h3 id="ex-modal-title">Exercise</h3>
+        <div id="ex-modal-diff" class="diff-pill">Easy</div>
+      </div>
+    </div>
+    <div class="ex-steps" id="ex-steps"></div>
+    <div class="ex-word-display" id="ex-word-display">
+      <div class="word-card" id="ex-current-word">BA</div>
+      <div class="word-hint" id="ex-word-hint">Say it slowly: B - A</div>
+    </div>
+    <div class="ex-controls">
+      <button class="btn-outline" id="ex-listen-btn" onclick="simulateListen()">👂 Listen</button>
+      <button class="btn-primary" id="ex-speak-btn" onclick="simulateSpeak()">🎤 Say It!</button>
+    </div>
+    <div class="ex-feedback hidden" id="ex-feedback">
+      <div class="feedback-icon" id="feedback-icon">✅</div>
+      <div class="feedback-text" id="feedback-text">Great job!</div>
+    </div>
+    <div class="ex-progress-row">
+      <span id="ex-current-step">1</span> / <span id="ex-total-steps">5</span>
+      <button class="btn-outline small" id="ex-next-btn" onclick="nextExStep()" style="margin-left:auto">Next →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== GAME MODAL ===================== -->
+<div id="game-modal" class="modal hidden">
+  <div class="modal-backdrop" onclick="closeGame()"></div>
+  <div class="modal-card glass" id="game-modal-content"></div>
+</div>
+
+<!-- ===================== TOAST ===================== -->
+<div id="toast" class="toast hidden"></div>
+
+<!-- ===================== CONFETTI ===================== -->
+<canvas id="confetti-canvas"></canvas>
+
+<script src="script.js"></script>
+</body>
+</html>
